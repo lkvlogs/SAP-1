@@ -1,0 +1,13 @@
+# Simulation outputs
+*.vcd
+*.vvp
+*.log
+
+# Compiler/Build files
+*.o
+*.out
+bin/
+
+# OS-specific files
+Thumbs.db
+.DS_Store
