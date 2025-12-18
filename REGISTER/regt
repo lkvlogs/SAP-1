@@ -1,0 +1,136 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\PROGRA~2\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\PROGRA~2\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\PROGRA~2\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\PROGRA~2\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\PROGRA~2\iverilog\lib\ivl\va_math.vpi";
+S_00000239004b5d20 .scope module, "reg_tb" "reg_tb" 2 1;
+ .timescale 0 0;
+v00000239004c2ea0_0 .net "ao", 7 0, L_00000239004b55b0;  1 drivers
+v00000239004c2f40_0 .net "bus", 7 0, L_00000239004c3ad0;  1 drivers
+v00000239004c2fe0_0 .var "clk", 0 0;
+v00000239004c3080_0 .var "din", 7 0;
+v00000239004c3990_0 .var "en", 0 0;
+v00000239004c33f0_0 .var "ld", 0 0;
+v00000239004c3490_0 .var "rst", 0 0;
+S_000002390047bb10 .scope module, "dut" "regs" 2 6, 3 1 0, S_00000239004b5d20;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "rst";
+    .port_info 2 /INPUT 8 "din";
+    .port_info 3 /OUTPUT 8 "ao";
+    .port_info 4 /INPUT 1 "ld";
+    .port_info 5 /OUTPUT 8 "bus";
+    .port_info 6 /INPUT 1 "en";
+L_00000239004b55b0 .functor BUFZ 8, v00000239004c2e00_0, C4<00000000>, C4<00000000>, C4<00000000>;
+o00000239004cbf98 .functor BUFZ 8, C4<zzzzzzzz>; HiZ drive
+; Elide local net with no drivers, v00000239004cbef0_0 name=_ivl_0
+v0000023900476400_0 .net "ao", 7 0, L_00000239004b55b0;  alias, 1 drivers
+v00000239004764a0_0 .net "bus", 7 0, L_00000239004c3ad0;  alias, 1 drivers
+v0000023900476540_0 .net "clk", 0 0, v00000239004c2fe0_0;  1 drivers
+v00000239004765e0_0 .net "din", 7 0, v00000239004c3080_0;  1 drivers
+v0000023900476680_0 .net "en", 0 0, v00000239004c3990_0;  1 drivers
+v0000023900476720_0 .net "ld", 0 0, v00000239004c33f0_0;  1 drivers
+v00000239004767c0_0 .net "rst", 0 0, v00000239004c3490_0;  1 drivers
+v00000239004c2e00_0 .var "sv", 7 0;
+E_0000023900479970 .event posedge, v00000239004767c0_0, v0000023900476540_0;
+L_00000239004c3ad0 .functor MUXZ 8, o00000239004cbf98, v00000239004c2e00_0, v00000239004c3990_0, C4<>;
+    .scope S_000002390047bb10;
+T_0 ;
+    %wait E_0000023900479970;
+    %load/vec4 v00000239004767c0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_0.0, 8;
+    %pushi/vec4 0, 0, 8;
+    %assign/vec4 v00000239004c2e00_0, 0;
+    %jmp T_0.1;
+T_0.0 ;
+    %load/vec4 v0000023900476720_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_0.2, 8;
+    %load/vec4 v00000239004765e0_0;
+    %assign/vec4 v00000239004c2e00_0, 0;
+T_0.2 ;
+T_0.1 ;
+    %jmp T_0;
+    .thread T_0;
+    .scope S_00000239004b5d20;
+T_1 ;
+    %delay 5, 0;
+    %load/vec4 v00000239004c2fe0_0;
+    %inv;
+    %store/vec4 v00000239004c2fe0_0, 0, 1;
+    %jmp T_1;
+    .thread T_1;
+    .scope S_00000239004b5d20;
+T_2 ;
+    %vpi_call 2 10 "$dumpfile", "register_test.vcd" {0 0 0};
+    %vpi_call 2 11 "$dumpvars", 32'sb00000000000000000000000000000000, S_00000239004b5d20 {0 0 0};
+    %vpi_call 2 12 "$monitor", "Time:%0t | ld:%b En:%b din:%d | Stored:%d Bus:%h", $time, v00000239004c33f0_0, v00000239004c3990_0, v00000239004c3080_0, v00000239004c2e00_0, v00000239004c2f40_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000239004c2fe0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000239004c3490_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000239004c33f0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000239004c3990_0, 0, 1;
+    %pushi/vec4 0, 0, 8;
+    %store/vec4 v00000239004c3080_0, 0, 8;
+    %delay 10, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000239004c3490_0, 0, 1;
+    %pushi/vec4 55, 0, 8;
+    %store/vec4 v00000239004c3080_0, 0, 8;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000239004c33f0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000239004c33f0_0, 0, 1;
+    %pushi/vec4 99, 0, 8;
+    %store/vec4 v00000239004c3080_0, 0, 8;
+    %delay 10, 0;
+    %load/vec4 v00000239004c2e00_0;
+    %pad/u 32;
+    %cmpi/e 55, 0, 32;
+    %jmp/0xz  T_2.0, 4;
+    %vpi_call 2 23 "$display", "pass" {0 0 0};
+    %jmp T_2.1;
+T_2.0 ;
+    %vpi_call 2 25 "$display", "fail" {0 0 0};
+T_2.1 ;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000239004c3990_0, 0, 1;
+    %delay 10, 0;
+    %load/vec4 v00000239004c2f40_0;
+    %pad/u 32;
+    %cmpi/e 55, 0, 32;
+    %jmp/0xz  T_2.2, 4;
+    %vpi_call 2 30 "$display", "PASS" {0 0 0};
+    %jmp T_2.3;
+T_2.2 ;
+    %vpi_call 2 32 "$display", "fail" {0 0 0};
+T_2.3 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000239004c3990_0, 0, 1;
+    %delay 10, 0;
+    %load/vec4 v00000239004c2f40_0;
+    %cmpi/e 0, 255, 8;
+    %jmp/0xz  T_2.4, 6;
+    %vpi_call 2 36 "$display", "PASS" {0 0 0};
+    %jmp T_2.5;
+T_2.4 ;
+    %vpi_call 2 38 "$display", "fail" {0 0 0};
+T_2.5 ;
+    %vpi_call 2 40 "$finish" {0 0 0};
+    %end;
+    .thread T_2;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "regtb.v";
+    "reg.v";
