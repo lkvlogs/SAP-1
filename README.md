@@ -56,6 +56,42 @@ The SAP-1 is an 8-bit computer with the following modules currently implemented 
 
 
 
+
+
+
+
+
+
+\## 📈 Daily Progress Log
+
+
+
+| Date | Milestone | Status | Details |
+
+| :--- | :--- | :--- | :--- |
+
+| \*\*Dec 13\*\* | Initial Project Setup | ✅ | Started with basic digital electronics learning. |
+
+| \*\*Dec 14\*\* | Architecture Planning | ✅ | Porting Ben Eater SAP-1 architecture to silicon. |
+
+| \*\*Dec 16\*\* | Memory Design | ✅ | Created 16x8 Single-Port RAM module in Verilog. |
+
+| \*\*Dec 17\*\* | Core Modules | ✅ | Finished ALU, PC, and Sequencer RTL. |
+
+| \*\*Dec 18\*\* | GitHub \& Cleanup | ✅ | Set up professional Git repository and .gitignore. |
+
+| \*\*Upcoming\*\* | Simulation | ⏳ | Running testbenches for the Top Module. |
+
+| \*\*Future\*\* | Synthesis | 📅 | Moving from RTL to logic gates. |
+
+
+
+
+
+
+
+
+
 ---
 
 \*Note: I am a beginner in digital electronics, and this project serves as my primary learning vehicle for hardware design flows.\*
