@@ -4,7 +4,7 @@ wire [7:0] bus,a,b,dm;
 wire [3:0] oc,mo,addr;
 wire [6:1] t;
 wire [1:0] pm;
-wire po, ro, ri,dri, ai, ao, bi, ii, io, sr, oi, su, ado,mawr;
+wire po, ro, ri,dri, ai, ao, bi, ii, io, sr, oi, su, ado,mawr,mi;
 
 id decoder(.po(po),.ro(ro),.ri(dri),.mi(mi),.ai(ai),.ao(ao),.bi(bi),.ii(ii),.io(io),.sr(sr),.oi(oi),.su(su),.ado(ado),.pm(pm),.t(t),.oc(oc));
 
