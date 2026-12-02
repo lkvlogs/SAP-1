@@ -1,6 +1,6 @@
 module alu(a,b,su,ado,bus);
 input[7:0] a,b;
-input sub,ado;//ado->op on bus
+input su,ado;//ado->op on bus
 output [7:0] bus;
 reg [7:0] result ;
 
