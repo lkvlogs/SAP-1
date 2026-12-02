@@ -1,4 +1,4 @@
-module ram(input clk,clr,ri,ro,input[3:0]addr,input[7:0]do,output[7:0]bus);
+module ram(input clk,clr,ri,ro,input[3:0]addr,input[7:0]dm,output[7:0]bus);
 
 reg [7:0] mem [15:0];
 
@@ -15,7 +15,7 @@ always @(posedge clk or posedge clr) begin
 	begin
 		if(ri) 
 		begin
-			mem[addr]<=do;
+			mem[addr]<=dm;
 		end
 	end
 end
