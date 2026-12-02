@@ -4,13 +4,13 @@ wire [7:0] bus,a,b,dm;
 wire [3:0] oc,mo,addr;
 wire [6:1] t;
 wire [1:0] pm;
-wire po, ro, ri,dri, ai, ao, bi, ii, io, sr, oi, su, adm,mawr;
+wire po, ro, ri,dri, ai, ao, bi, ii, io, sr, oi, su, ado,mawr;
 
-id decoder(.po(po),.ro(ro),.ri(dri),.mi(mi),.ai(ai),.ao(ao),.bi(bi),.ii(ii),.io(io),.sr(sr),.oi(oi),.su(su),.adm(adm),.pm(pm),.t(t),.oc(oc));
+id decoder(.po(po),.ro(ro),.ri(dri),.mi(mi),.ai(ai),.ao(ao),.bi(bi),.ii(ii),.io(io),.sr(sr),.oi(oi),.su(su),.ado(ado),.pm(pm),.t(t),.oc(oc));
 
 pc conter(.s(s),.o(bus[3:0]),.pm(pm),.din(bus[3:0]),.clk(clk),.clr(clr),.po(po));
 
-alu lu(.a(a),.b(b),.su(su),.bus(bus),.adm(adm));
+alu lu(.a(a),.b(b),.su(su),.bus(bus),.ado(ado));
 
 seq sequencer(.clk(clk),.clr(clr),.t(t),.sr(sr),.s(s));
 
